@@ -41,3 +41,5 @@ Build
   and related SoC platform symbols) in arch/arm64/Kconfig.platforms so the
   vendor devicetree Makefile selects the correct base DTBs and overlays
   instead of producing an empty DTBO image list.
+- Restored missing Qualcomm Bengal/Khaje base DTS and DTSI sources (and
+  their camera/display includes) required by the base DTBs and overlays.
