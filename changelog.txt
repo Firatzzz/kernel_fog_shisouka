@@ -43,3 +43,5 @@ Build
   instead of producing an empty DTBO image list.
 - Restored missing Qualcomm Bengal/Khaje base DTS and DTSI sources (and
   their camera/display includes) required by the base DTBs and overlays.
+- Restored the Qualcomm DT binding headers under include/dt-bindings used
+  by those devicetree sources.
