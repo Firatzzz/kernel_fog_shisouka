@@ -30,3 +30,5 @@ Build
   the Firatzzz/kernel-build repository (no local PC build required).
 - Added .github/workflows/build.yml so every relevant push to main and every
   manual workflow_dispatch run builds the kernel on GitHub.
+- Fixed scripts/dtc/Makefile (removed duplicate libyaml block and added the
+  missing closing endif) so the host DTC tool builds correctly.
