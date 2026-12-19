@@ -38,7 +38,7 @@ jobs:
       TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
       KERNEL_BRANCH: ${{ inputs.branch || 'main' }}
       DEFCONFIG: ${{ inputs.defconfig || 'vendor/fog-perf_defconfig' }}
-      KSU: ${{ inputs.use_ksu == false && '0' || '1' }}
+      KSU: ${{ inputs.use_ksu == false && github.event_name == 'workflow_dispatch' && '0' || '1' }}
     steps:
     - name: Checkout kernel source
       uses: actions/checkout@v4
@@ -61,14 +61,17 @@ jobs:
         apt-get -y install -f cpio gcc llvm lld g++-multilib python2 clang git libxml2 python3-pip gcc llvm lld g++-multilib clang default-jre git automake lzop bison gperf build-essential zip curl zlib1g-dev g++-multilib libxml2-utils bzip2 libbz2-dev libbz2-1.0 libghc-bzlib-dev squashfs-tools pngcrush schedtool dpkg-dev liblz4-tool make optipng bc libstdc++6 libncurses5 wget python3 python3-pip gcc clang libssl-dev rsync flex git-lfs libz3-dev libz3-4 axel tar bc binutils-dev bison build-essential ca-certificates ccache clang cmake curl file flex git libelf-dev libssl-dev lld make ninja-build python3-dev texinfo u-boot-tools xz-utils zlib1g-dev && python3 -m pip install networkx
 
     - name: Build Kernel
-      run: bash build/kernel.sh
+      run: |
+        mkdir -p work
+        cd work
+        bash ../build/kernel.sh
 
     - name: Upload zip as GitHub artifact
       if: success()
       uses: actions/upload-artifact@v4
       with:
         name: kernel-zip-${{ github.run_number }}
-        path: output/*.zip
+        path: work/output/*.zip
         if-no-files-found: error
 
     - name: Upload log as GitHub artifact
@@ -76,5 +79,5 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: error-log-${{ github.run_number }}
-        path: error.log
+        path: work/error.log
         if-no-files-found: ignore
