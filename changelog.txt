@@ -49,3 +49,7 @@ Build
 - Fixed the fdtable API integration after the binder import: updated
   kernel/fork.c to the ERR_PTR-based dup_fd() interface and added the
   missing close_range headers.
+- Fixed the Android binder driver integration: restored
+  include/linux/android_vendor.h and the vendor hook trace headers, and
+  re-enabled the binderfs and vendor hooks Kconfig options and Makefile
+  entries needed by the imported binder driver.
