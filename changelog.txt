@@ -46,3 +46,6 @@ Build
 - Restored the Qualcomm DT binding headers under include/dt-bindings used
   by those devicetree sources, and restored the matching vendor clock,
   PMIC, GPIO, ADC, and thermal binding definitions.
+- Fixed the fdtable API integration after the binder import: updated
+  kernel/fork.c to the ERR_PTR-based dup_fd() interface and added the
+  missing close_range headers.
