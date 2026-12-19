@@ -32,3 +32,8 @@ Build
   manual workflow_dispatch run builds the kernel on GitHub.
 - Fixed scripts/dtc/Makefile (removed duplicate libyaml block and added the
   missing closing endif) so the host DTC tool builds correctly.
+- Restored the vendor devicetree and DTBO overlay build integration
+  (arch/arm64/boot/Makefile, arch/arm64/boot/dts/Makefile,
+  arch/arm64/boot/dts/vendor/Makefile, scripts/Makefile.dtbo, and
+  scripts/Makefile.build) and restored the fog/rain/wind overlay entries
+  so dtb.img and dtbo.img are generated correctly.
