@@ -26,6 +26,7 @@ Performance Improvements
 
 Build
 -----
-- Kernel is built automatically on GitHub Actions through the
-  Firatzzz/kernel-build repository workflow (no local PC build required).
-- Build workflow now runs on push to master and via manual workflow_dispatch.
+- Kernel is built automatically on GitHub Actions using the scripts from
+  the Firatzzz/kernel-build repository (no local PC build required).
+- Added .github/workflows/build.yml so every relevant push to main and every
+  manual workflow_dispatch run builds the kernel on GitHub.
