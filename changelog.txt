@@ -1,0 +1,31 @@
+Shisouka Kernel Changelog
+=========================
+
+Release: Shisouka-Kernel-V2 (Redmi 10C / fog)
+Date: 2026-12-20
+Kernel base: Linux 4.19.325-cip137-rt51
+Previous base: Linux 4.19.325-cip136-rt50
+
+Kernel Update
+-------------
+- Updated the kernel source from v4.19.325-cip136-rt50 to v4.19.325-cip137-rt51.
+- Merged CIP 4.19-st21 (should be up-to-date with 5.10.271) and the RT 51
+  update, bringing security fixes, stability improvements, and bug fixes
+  across networking, filesystems, drivers, Bluetooth, NFC, HID, audio,
+  USB, and ARM64.
+- Updated localversion files to v4.19.325-cip137-rt51.
+
+Performance Improvements
+------------------------
+- Enabled TCP BBR as the default congestion control algorithm for better
+  throughput, lower latency, and improved behavior on lossy mobile networks.
+  CUBIC is kept built-in as a fallback.
+- Enabled the Fair Queue (FQ) packet scheduler to support BBR pacing.
+- Enabled FQ-CoDel and set it as the default queueing discipline to reduce
+  bufferbloat and improve responsiveness under load.
+
+Build
+-----
+- Kernel is built automatically on GitHub Actions through the
+  Firatzzz/kernel-build repository workflow (no local PC build required).
+- Build workflow now runs on push to master and via manual workflow_dispatch.
