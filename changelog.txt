@@ -37,3 +37,7 @@ Build
   arch/arm64/boot/dts/vendor/Makefile, scripts/Makefile.dtbo, and
   scripts/Makefile.build) and restored the fog/rain/wind overlay entries
   so dtb.img and dtbo.img are generated correctly.
+- Restored the Qualcomm platform Kconfig options (ARCH_BENGAL, ARCH_KHAJE,
+  and related SoC platform symbols) in arch/arm64/Kconfig.platforms so the
+  vendor devicetree Makefile selects the correct base DTBs and overlays
+  instead of producing an empty DTBO image list.
