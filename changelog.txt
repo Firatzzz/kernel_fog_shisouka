@@ -44,4 +44,5 @@ Build
 - Restored missing Qualcomm Bengal/Khaje base DTS and DTSI sources (and
   their camera/display includes) required by the base DTBs and overlays.
 - Restored the Qualcomm DT binding headers under include/dt-bindings used
-  by those devicetree sources.
+  by those devicetree sources, and restored the matching vendor clock,
+  PMIC, GPIO, ADC, and thermal binding definitions.
