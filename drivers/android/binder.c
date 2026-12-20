@@ -725,11 +725,13 @@ static void binder_do_set_priority(struct binder_thread *thread,
 		.sched_flags = SCHED_FLAG_RESET_ON_FORK
 	};
 
+#ifdef CONFIG_UCLAMP_TASK
 	if (uclamp_is_used()) {
 		attrs.sched_flags |= SCHED_FLAG_UTIL_CLAMP;
 		attrs.sched_util_min = desired->uclamp[UCLAMP_MIN];
 		attrs.sched_util_max = desired->uclamp[UCLAMP_MAX];
 	}
+#endif
 
 	if (task->policy == policy && task->normal_prio == desired->prio
 		&& is_uclamp_equal(task, desired)) {

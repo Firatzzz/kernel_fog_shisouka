@@ -80,6 +80,17 @@ extern char *binder_devices_param;
 
 #ifdef CONFIG_UCLAMP_TASK
 unsigned long uclamp_eff_value(struct task_struct *p, enum uclamp_id clamp_id);
+#else
+enum uclamp_id {
+	UCLAMP_MIN = 0,
+	UCLAMP_MAX,
+	UCLAMP_CNT
+};
+
+static inline bool uclamp_is_used(void)
+{
+	return false;
+}
 #endif
 
 #ifdef CONFIG_ANDROID_BINDERFS
