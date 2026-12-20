@@ -799,11 +799,13 @@ static void binder_do_set_priority(struct binder_thread *thread,
 		attrs.sched_policy = policy;
 		attrs.sched_priority = is_rt_policy(policy) ? priority : 0;
 		attrs.sched_nice = PRIO_TO_NICE(task->static_prio);
+		sched_setattr_nocheck(task, &attrs);
+#ifdef SCHED_FLAG_KEEP_ALL
 	} else {
 		attrs.sched_flags |= SCHED_FLAG_KEEP_ALL;
+		sched_setattr_nocheck(task, &attrs);
+#endif
 	}
-
-	sched_setattr_nocheck(task, &attrs);
 
 	if (is_fair_policy(policy))
 		set_user_nice(task, priority);
